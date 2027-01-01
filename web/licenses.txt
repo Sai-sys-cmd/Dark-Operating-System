@@ -1,0 +1,13 @@
+DarkOS is under the MIT license:
+https://github.com/Sai-sys-cmd/Dark-Operating-System/blob/main/LICENSE
+
+This page runs it with software by others:
+
+Bochs 3.1, a PC emulator, compiled to WebAssembly. GNU LGPL 2 or later, see
+bochs-license.txt. The files bios.bin and vgabios.bin come with it.
+  Source:         https://github.com/bochs-emu/Bochs/tree/REL_3_1_FINAL
+  Our changes and
+  how to build:   https://github.com/Sai-sys-cmd/Dark-Operating-System/tree/main/web
+
+GRUB 2, which starts DarkOS from the disc image. GNU GPL 3 or later.
+  Source:         https://packages.debian.org/source/trixie/grub2

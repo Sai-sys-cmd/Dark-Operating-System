@@ -1,63 +1,45 @@
-# 🤝 Contributing to DarkOS
+# Code of conduct
 
-Thanks for your interest in contributing to DarkOS! This project is open source, and your help is greatly appreciated.
+DarkOS is a learning project, and beginners are welcome.
 
-## 🚀 How to Contribute
+Be decent to people. Criticize the code, not whoever wrote it. Insults and harassment get removed, and anyone who keeps it up gets blocked.
 
-### 1. **Fork the Repository**
-- Go to the repo page and click **Fork** (top right corner). This creates your own copy of the repo where you can make changes.
+## Bugs and questions
 
-### 2. **Clone Your Fork**
-- On your local machine, open the terminal and clone the forked repo:
-  ```bash
-  git clone https://github.com/YOUR_USERNAME/Dark-Operating-System.git
-  ```
+[Open an issue](https://github.com/Sai-sys-cmd/Dark-Operating-System/issues). For a bug, say what you typed, what you expected and what happened instead. If you got the crash screen, add a screenshot of it.
 
-### 3. **Create a New Branch**
-- Before making changes, create a new branch to work on:
-  ```bash
-  git checkout -b feature-yourfeature
-  ```
+## Changing the code
 
-### 4. **Make Changes**
-- Work on your changes in the new branch! You can:
-  - Fix bugs
-  - Add features
-  - Improve code quality
-  - Write tests
+1. Fork the repo on GitHub, then download your fork and start a branch:
 
-### 5. **Commit Your Changes**
-- Once you’re happy with your changes, commit them:
-  ```bash
-  git add .
-  git commit -m "Description of what you changed"
-  ```
+   ```sh
+   git clone https://github.com/YOUR_USERNAME/Dark-Operating-System.git
+   cd Dark-Operating-System
+   git checkout -b my-change
+   ```
 
-### 6. **Push Changes to Your Fork**
-- Push your changes back to your GitHub fork:
-  ```bash
-  git push origin feature-yourfeature
-  ```
+2. Make your change and try it with `make run`. The README says [what to install first](README.md#run-it-on-your-computer) and [where everything is](README.md#how-it-works).
 
-### 7. **Open a Pull Request (PR)**
-- Go to the original repo on GitHub
-- Click **New Pull Request**
-- Compare your branch with the main branch and click **Create Pull Request**
-- Include a description of the changes you made and why
+3. Run the tests:
 
----
+   ```sh
+   make test
+   ```
 
-## 🎯 Guidelines for Contributions
+4. Commit it and push it to your fork:
 
-- **Code Style**: Follow the existing style in the repo. Keep it clean and simple.
-- **Testing**: If your change introduces new features, make sure to add tests.
-- **Issues**: If you find a bug, please open an issue so it can be tracked.
-- **Documentation**: Update the README or Wiki if your changes affect how things work.
+   ```sh
+   git add .
+   git commit -m "What you changed"
+   git push origin my-change
+   ```
 
----
+5. Open a pull request that says what you changed and why. GitHub runs the tests again there.
 
-## 🙋‍♂️ Need Help?
+A few things to know:
 
-If you have any questions or need help, feel free to reach out via issues or the discussions tab. We’re happy to help!
-
-Thanks again for contributing! 🙌
+- **Style:** match the code around yours. Compiler warnings count as errors.
+- **New features** need a test in [`tests/run.py`](tests/run.py).
+- **New commands** go in [`commands.c`](src/impl/kernel/commands.c) and [COMMANDS.md](COMMANDS.md).
+- **New programs** are the easiest place to start. The README has [a short example](README.md#write-your-own-program).
+- **Big changes:** open an issue first, so you don't spend a week on something that doesn't fit.

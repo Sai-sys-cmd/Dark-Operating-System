@@ -1,4 +1,8 @@
+; GRUB starts us here in 32-bit protected mode with paging off. This file
+; checks the CPU, maps memory and switches to 64-bit long mode.
+
 global start
+global boot_stack_guard
 extern long_mode_start
 
 section .text
@@ -6,6 +10,7 @@ bits 32
 
 start:
 	mov esp, stack_top
+	mov edi, ebx ; multiboot info; kept in edi because cpuid overwrites ebx
 	call check_multiboot
 	call check_cpuid
 	call check_long_mode
@@ -13,7 +18,6 @@ start:
 	call enable_paging
 	lgdt [gdt64.pointer]
 	jmp gdt64.code_segment:long_mode_start
-	hlt
 
 check_multiboot:
 	cmp eax, 0x36d76289
@@ -24,6 +28,7 @@ check_multiboot:
 	mov al, "M"
 	jmp error
 
+; cpuid exists if bit 21 of the flags register can be flipped
 check_cpuid:
 	pushfd
 	pop eax
@@ -58,23 +63,51 @@ check_long_mode:
 	mov al, "L"
 	jmp error
 
+; Identity map the first 4 GiB: every virtual address equals its physical one.
+; Everything uses 2 MiB pages except the first 2 MiB, which uses 4 KiB pages so
+; that page 0 can be left out. That way using a null pointer faults.
 setup_page_tables:
 	mov eax, page_table_l3
 	or eax, 0b11 ; present, writable
 	mov [page_table_l4], eax
-	mov eax, page_table_l2
-	or eax, 0b11 ; present, writable
-	mov [page_table_l3], eax
-	mov ecx, 0 ; counter
 
-.loop:
+	; four l2 tables, 1 GiB each
+	mov eax, page_tables_l2
+	or eax, 0b11 ; present, writable
+	mov ecx, 0
+
+.loop_l3:
+	mov [page_table_l3 + ecx * 8], eax
+	add eax, 4096
+	inc ecx
+	cmp ecx, 4
+	jne .loop_l3
+
+	mov ecx, 0
+
+.loop_l2:
 	mov eax, 0x200000 ; 2MiB
 	mul ecx
 	or eax, 0b10000011 ; present, writable, huge page
-	mov [page_table_l2 + ecx * 8], eax
-	inc ecx ; increment counter
-	cmp ecx, 512 ; checks if the whole table is mapped
-	jne .loop ; if not, continue
+	mov [page_tables_l2 + ecx * 8], eax
+	inc ecx
+	cmp ecx, 512 * 4
+	jne .loop_l2
+
+	; replace the first 2 MiB page with 4 KiB pages, skipping page 0
+	mov eax, page_table_l1
+	or eax, 0b11 ; present, writable
+	mov [page_tables_l2], eax
+	mov ecx, 1
+
+.loop_l1:
+	mov eax, ecx
+	shl eax, 12
+	or eax, 0b11 ; present, writable
+	mov [page_table_l1 + ecx * 8], eax
+	inc ecx
+	cmp ecx, 512
+	jne .loop_l1
 	ret
 
 enable_paging:
@@ -102,7 +135,10 @@ error:
 	mov dword [0xb8004], 0x4f3a4f52
 	mov dword [0xb8008], 0x4f204f20
 	mov byte  [0xb800a], al
+	cli
+.halt:
 	hlt
+	jmp .halt
 
 section .bss
 align 4096
@@ -113,13 +149,22 @@ page_table_l4:
 page_table_l3:
 	resb 4096
 
-page_table_l2:
+page_tables_l2:
+	resb 4096 * 4
+
+page_table_l1:
+	resb 4096
+
+; Unmapped once the kernel is up, so overflowing the stack faults instead of
+; silently overwriting the page tables above.
+boot_stack_guard:
 	resb 4096
 
 stack_bottom:
 	resb 4096 * 4
 
 stack_top:
+
 section .rodata
 
 gdt64:

@@ -1,0 +1,71 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: make iso
+      - run: make test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: darkos-iso
+          path: dist/x86_64/kernel.iso
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: make web
+      - run: make test-web
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/web
+
+  # Puts the browser version online
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: [build, web]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # Pushing a tag like v2.0.0 publishes the ISO, so people can try DarkOS
+  # without building it. The tag's message becomes the description.
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: git fetch --force origin "$GITHUB_REF:$GITHUB_REF" # checkout leaves out the message
+      - uses: actions/download-artifact@v8
+        with:
+          name: darkos-iso
+      - run: mv kernel.iso darkos.iso
+      - run: |
+          gh release create "$GITHUB_REF_NAME" darkos.iso --title "DarkOS $GITHUB_REF_NAME" --notes-from-tag ||
+          gh release upload "$GITHUB_REF_NAME" darkos.iso --clobber # it's there already
+        env:
+          GH_TOKEN: ${{ github.token }}

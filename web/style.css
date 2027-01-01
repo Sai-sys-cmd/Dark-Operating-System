@@ -1,0 +1,120 @@
+/* Only colors a VGA card has in text mode. The bar is DarkOS' own editor's. */
+:root {
+  --black: #000;
+  --red: #a00;
+  --bright-red: #f55;
+  --gray: #aaa;
+  --white: #fff;
+  --bar: 3rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  color: var(--gray);
+  font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  /* As big as fits above the bar */
+  width: min(100vw, (100dvh - var(--bar)) * 1.8);
+  aspect-ratio: 9 / 5;
+  outline: none;
+  touch-action: manipulation;
+}
+
+#message {
+  position: absolute;
+  margin: 0;
+  padding: .5rem 1rem;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+#message:empty { display: none; }
+#message button { background: var(--red); margin: .75rem auto 0; display: block; }
+
+/* For screen readers */
+#text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+button {
+  min-height: var(--bar);
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+nav, #touch { background: var(--red); }
+
+nav {
+  order: 1;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav button { flex: none; }
+nav span { flex: 1; }
+
+button:hover, button:active { background: var(--gray); color: var(--black); }
+a { color: var(--white); text-underline-offset: .2em; }
+a:hover { color: var(--bright-red); }
+:is(a, button):focus-visible { outline: 2px solid var(--white); outline-offset: -4px; }
+
+#touch { display: none; }
+
+footer {
+  order: 3;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+footer p { margin: 0 0 1rem; }
+footer a { margin-right: 1rem; }
+footer p:first-child a { margin: 0; }
+kbd { font: inherit; color: var(--white); }
+
+:fullscreen { overflow: hidden; }
+:fullscreen :is(nav, footer) { display: none; }
+:fullscreen main { height: 100dvh; }
+:fullscreen canvas { width: min(100vw, 100dvh * 1.8); }
+
+/* Phones and tablets */
+@media (pointer: coarse) {
+  #touch {
+    order: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--black);
+  }
+  #touch button { background: #555; min-height: 3.75rem; touch-action: none; }
+  #touch button:active { background: var(--gray); }
+  #keyboard { grid-column: span 2; }
+  #typing { position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; opacity: 0; font-size: 16px; }
+  canvas { width: min(100vw, (100dvh - var(--bar)) * 1.8); }
+}

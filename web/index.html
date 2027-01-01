@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>DarkOS</title>
+<meta name="description" content="A 64-bit operating system written from scratch. Boot it right here in your browser.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="DarkOS">
+<meta property="og:description" content="A 64-bit operating system written from scratch. Boot it right here in your browser.">
+<meta property="og:image" content="https://sai-sys-cmd.github.io/Dark-Operating-System/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23a00' d='M0 0h8v8H0z'/><path fill='%23fff' d='M2 1h2v1h1v1h1v2H5v1H4v1H2z'/><path fill='%23a00' d='M3 2h1v1h1v2H4v1H3z'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<!-- First, so that Shift+Tab gets here from the screen. Tab belongs to DarkOS. -->
+<nav aria-label="Commands to try">
+  <button data-command="snake">snake</button>
+  <button data-command="pong">pong</button>
+  <button data-command="edit welcome.txt">edit</button>
+  <button data-command="top">top</button>
+  <button data-command="intruder">intruder</button>
+  <button data-command="crash null">crash</button>
+  <button data-command="help">help</button>
+  <span></span>
+  <button id="sound" aria-pressed="true">Sound on</button>
+  <button id="fullscreen">Full screen</button>
+</nav>
+
+<main>
+  <canvas id="screen" width="720" height="400" tabindex="0" role="application"
+    aria-label="The DarkOS screen. Type here. Shift and Tab leaves it."></canvas>
+  <p id="message" role="status">Loading DarkOS</p>
+  <pre id="text" aria-label="Text on the DarkOS screen"></pre>
+</main>
+
+<div id="touch" aria-label="Keys">
+  <button data-key="0xCB" aria-label="Left">&#9664;</button>
+  <button data-key="0xC8" aria-label="Up">&#9650;</button>
+  <button data-key="0xD0" aria-label="Down">&#9660;</button>
+  <button data-key="0xCD" aria-label="Right">&#9654;</button>
+  <button data-key="0x1C">Enter</button>
+  <button data-key="0x01">Esc</button>
+  <button id="keyboard">Keyboard</button>
+  <textarea id="typing" aria-label="Type here" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1"></textarea>
+</div>
+
+<footer>
+  <p>DarkOS is a 64-bit operating system written from scratch by
+  <a href="https://github.com/Sai-sys-cmd">Sai-sys-cmd</a>. This is the real thing, running on a PC that is
+  emulated inside this page. You can't break anything, and <kbd>sync</kbd> keeps your files in this browser.</p>
+  <p><a href="https://github.com/Sai-sys-cmd/Dark-Operating-System/blob/main/COMMANDS.md">All commands</a>
+  <a href="https://github.com/Sai-sys-cmd/Dark-Operating-System">How it works</a>
+  <a href="kernel.iso" download="darkos.iso">Get the disc image</a>
+  <a href="licenses.txt">Licenses</a></p>
+</footer>
+
+</body>
+</html>

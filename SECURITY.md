@@ -1,21 +1,9 @@
-# Security Policy
+# Security
 
-## Reporting a Vulnerability
+DarkOS is a learning project. Programs in `/bin` run in user mode with their own
+memory, and the kernel checks what they ask for. But the built-in commands are
+part of the kernel, there are no users or file permissions, and nobody has
+reviewed it. Don't use it for anything that matters.
 
-If you find a security vulnerability, please **do not open an issue**. Instead, report it by creating a new issue with the **"Security Vulnerability Report"** template in the Issues tab. 
-
-## Responsible Disclosure
-
-Please wait until the issue is resolved before publicly disclosing it. We’ll acknowledge your report once it’s fixed.
-
-## Security Updates
-
-Stay updated with security patches by watching the repository for new releases. We recommend always using the latest version.
-
-## Best Practices
-
-- Always use the latest stable release.
-- Review code for security issues before contributing.
-- Use strong passwords and authentication methods.
-
-Thank you for helping us keep DarkOS secure!
+If you find a bug, including one that looks like a security problem, please
+[open an issue](https://github.com/Sai-sys-cmd/Dark-Operating-System/issues).

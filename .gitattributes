@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Lets GitHub label the assembly correctly
+*.asm linguist-language=Assembly
